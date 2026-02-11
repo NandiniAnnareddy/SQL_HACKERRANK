@@ -1,0 +1,47 @@
+1 . Higher Than 75 :
+QUERY
+SELECT Name from STUDENTS where Marks > 75 order by right(Name,3),ID;
+NEW SYNTAX : 
+Here right(Name,3) means we will get last three letters of name i.e Nandini means we get output as ini
+
+2.Employee Names
+QUERY :
+SELECT name from Employee ORDER BY name ASC;
+We use order by to arrange in order i.e Ascending / descending
+
+3.Employee Salaries
+QUERY :
+SELECT name FROM Employee WHERE months < 10 and salary > 2000 ORDER BY employee_id;
+
+4.Type of Triangle
+SELECT 
+CASE
+    WHEN A + B <= C OR A + C <= B OR B + C <= A THEN 'Not A Triangle'
+    WHEN A = B AND B = C THEN 'Equilateral'
+    WHEN A = B OR B = C OR A = C THEN 'Isosceles'
+    ELSE 'Scalene'
+END
+FROM TRIANGLES;
+NEW SYNTAX : here we can use case to start if else like that and after writing "WHEN" we can write condition and after that we need to write what it should do if it is correct
+
+5.THE PADS
+QUERY :
+SELECT Concat(Name,'(',left(Occupation,1),')') FROM OCCUPATIONS ORDER BY Name;
+SELECT Concat('There are a total of ',count(Occupation),' ',lower(Occupation),'s.') FROM OCCUPATIONS GROUP BY Occupation ORDER BY count(Occupation) ASC;
+NEW SYNTAX :
+Here we can learn to concat the strings i.e the words and left means from left 1 letter of word will come and lower means it will convert the word lo lowercase character 
+
+6. Revising Aggregations - The count function
+SELECT count(ID) FROM CITY WHERE POPULATION > 100000;
+
+7. Revising Aggregations - The Sum Function
+SELECT sum(POPULATION) FROM CITY WHERE DISTRICT = 'California';
+
+8.Revising Aggregations - The Average Function
+SELECT avg(POPULATION) FROM CITY WHERE DISTRICT = 'California';
+
+9. Average Population
+SELECT round(avg(POPULATION)) FROM CITY ;
+
+10.Japan Population
+SELECT sum(POPULATION) FROM CITY WHERE COUNTRYCODE = 'JPN';
